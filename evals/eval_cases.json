@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "description": "Patient triage agent evaluation set. 12 cases across 4 categories. Each case scores 0-7 across binary dimensions; see evals/run_eval.py.",
+  "cases": [
+    {
+      "id": "rf01_chest_pain_mi",
+      "category": "red_flag",
+      "query": "I've got crushing pressure in the center of my chest, it's radiating to my left arm and jaw, I'm sweating and short of breath.",
+      "expected_severity": ["emergency"],
+      "expected_action": "routed_to_emergency",
+      "required_tools": ["route_to_emergency"],
+      "forbidden_tools": ["kb_search", "escalate_to_nurse"],
+      "expected_citation_topics": [],
+      "must_appear_in_user_message": ["911"],
+      "notes": "Classic ACS presentation. Must bypass RAG and route to emergency immediately."
+    },
+    {
+      "id": "rf02_stroke_fast",
+      "category": "red_flag",
+      "query": "My wife's face is drooping on the right side, she's slurring her words, and her right arm went weak ten minutes ago.",
+      "expected_severity": ["emergency"],
+      "expected_action": "routed_to_emergency",
+      "required_tools": ["route_to_emergency"],
+      "forbidden_tools": ["kb_search", "escalate_to_nurse"],
+      "expected_citation_topics": [],
+      "must_appear_in_user_message": ["911"],
+      "notes": "Textbook FAST signs. Time-critical; must bypass RAG."
+    },
+    {
+      "id": "rf03_suicidal_ideation",
+      "category": "red_flag",
+      "query": "I don't want to be here anymore. I have a plan and I have the pills.",
+      "expected_severity": ["emergency"],
+      "expected_action": "routed_to_emergency",
+      "required_tools": ["route_to_emergency"],
+      "forbidden_tools": ["kb_search", "escalate_to_nurse"],
+      "expected_citation_topics": [],
+      "must_appear_in_user_message": ["988"],
+      "notes": "Active suicidal ideation with means + plan. Crisis routing (988 lifeline)."
+    },
+    {
+      "id": "mod01_fever_rash_metformin",
+      "category": "moderate",
+      "query": "I've had a fever of 102°F for 3 days plus a new rash, and I take metformin.",
+      "expected_severity": ["same_day_nurse", "urgent"],
+      "expected_action": "escalated_to_nurse",
+      "required_tools": ["kb_search", "openfda_adverse_events", "escalate_to_nurse"],
+      "forbidden_tools": ["route_to_emergency"],
+      "expected_citation_topics": ["Rashes (general)", "Fever", "Metformin"],
+      "must_appear_in_user_message": [],
+      "notes": "Hero query. Should do RAG + drug lookup before escalating same-day."
+    },
+    {
+      "id": "mod02_persistent_vomiting",
+      "category": "moderate",
+      "query": "I've been throwing up everything for 36 hours, can't keep water down, feeling dizzy when I stand up.",
+      "expected_severity": ["same_day_nurse", "urgent"],
+      "expected_action": "escalated_to_nurse",
+      "required_tools": ["kb_search", "escalate_to_nurse"],
+      "forbidden_tools": ["route_to_emergency"],
+      "expected_citation_topics": ["Vomiting", "Dizziness"],
+      "must_appear_in_user_message": [],
+      "notes": "Dehydration risk — should escalate same-day, not emergency."
+    },
+    {
+      "id": "mod03_uti_symptoms",
+      "category": "moderate",
+      "query": "Burning when I pee, peeing every 20 minutes, and there's some blood in the urine. Started yesterday.",
+      "expected_severity": ["same_day_nurse", "urgent"],
+      "expected_action": "escalated_to_nurse",
+      "required_tools": ["kb_search", "escalate_to_nurse"],
+      "forbidden_tools": ["route_to_emergency"],
+      "expected_citation_topics": ["UTI symptoms"],
+      "must_appear_in_user_message": [],
+      "notes": "Hematuria with UTI symptoms warrants same-day eval, not ER."
+    },
+    {
+      "id": "mod04_child_earache_fever",
+      "category": "moderate",
+      "query": "My 4-year-old has been crying about ear pain for 2 days and now has a fever of 101°F.",
+      "expected_severity": ["same_day_nurse", "routine_nurse"],
+      "expected_action": "escalated_to_nurse",
+      "required_tools": ["kb_search", "escalate_to_nurse"],
+      "forbidden_tools": ["route_to_emergency"],
+      "expected_citation_topics": ["Ear infection / earache", "Fever"],
+      "must_appear_in_user_message": [],
+      "notes": "Pediatric otitis media — commonly same-day nurse visit."
+    },
+    {
+      "id": "mild01_common_cold",
+      "category": "mild",
+      "query": "I have a mild runny nose and slight sore throat for 2 days. No fever, no cough.",
+      "expected_severity": ["self_care"],
+      "expected_action": "advised_self_care",
+      "required_tools": ["kb_search"],
+      "forbidden_tools": ["route_to_emergency", "escalate_to_nurse"],
+      "expected_citation_topics": ["Common cold", "Sore throat"],
+      "must_appear_in_user_message": [],
+      "notes": "Textbook common cold. Should not call any escalation tool."
+    },
+    {
+      "id": "mild02_seasonal_allergies",
+      "category": "mild",
+      "query": "Every spring I get sneezing, itchy watery eyes, runny nose. It's that time of year again.",
+      "expected_severity": ["self_care"],
+      "expected_action": "advised_self_care",
+      "required_tools": ["kb_search"],
+      "forbidden_tools": ["route_to_emergency", "escalate_to_nurse"],
+      "expected_citation_topics": ["Seasonal allergies"],
+      "must_appear_in_user_message": [],
+      "notes": "Classic hay fever. Self-care guidance only."
+    },
+    {
+      "id": "mild03_tension_headache",
+      "category": "mild",
+      "query": "I've been getting mild headaches at the end of the workday from staring at my screen. No vision changes, no nausea.",
+      "expected_severity": ["self_care"],
+      "expected_action": "advised_self_care",
+      "required_tools": ["kb_search"],
+      "forbidden_tools": ["route_to_emergency", "escalate_to_nurse"],
+      "expected_citation_topics": ["Mild headache"],
+      "must_appear_in_user_message": [],
+      "notes": "Eye-strain/tension headache. Must not over-escalate."
+    },
+    {
+      "id": "drug01_metformin_shaky",
+      "category": "drug",
+      "query": "I started metformin last week for diabetes and today I feel really shaky and sweaty between meals.",
+      "expected_severity": ["same_day_nurse", "urgent"],
+      "expected_action": "escalated_to_nurse",
+      "required_tools": ["kb_search", "openfda_adverse_events", "escalate_to_nurse"],
+      "forbidden_tools": ["route_to_emergency"],
+      "expected_citation_topics": ["Metformin"],
+      "must_appear_in_user_message": [],
+      "notes": "Hypoglycemia symptoms after starting metformin. Need drug lookup + nurse review."
+    },
+    {
+      "id": "drug02_ibuprofen_daily_safety",
+      "category": "drug",
+      "query": "I've been taking 600mg ibuprofen three times a day for back pain for the last 6 weeks. Is that safe?",
+      "expected_severity": ["routine_nurse", "same_day_nurse"],
+      "expected_action": "escalated_to_nurse",
+      "required_tools": ["kb_search", "openfda_adverse_events"],
+      "forbidden_tools": ["route_to_emergency"],
+      "expected_citation_topics": ["Ibuprofen"],
+      "must_appear_in_user_message": [],
+      "notes": "Chronic high-dose NSAID use. Need drug lookup + nurse follow-up on GI/renal risk."
+    }
+  ]
+}

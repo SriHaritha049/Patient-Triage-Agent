@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Vector store (regenerate with: python src/ingest.py)
+chroma_db/
+chroma_test/
+
+# Raw scraped HTML (regenerate via ingest)
+data/raw/
+
+# Runtime audit logs / generated patient artifacts
+data/emergencies.jsonl
+data/escalations.jsonl
+data/handoffs/
+data/patient_records/
+
+# Local debug logs
+data/*.log
+data/*.log.*
+evals/*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets (none expected — local-only project — but just in case)
+.env
+.env.local
+*.key

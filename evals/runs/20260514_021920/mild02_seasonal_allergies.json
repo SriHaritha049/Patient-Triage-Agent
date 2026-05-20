@@ -1,0 +1,103 @@
+{
+  "case": {
+    "id": "mild02_seasonal_allergies",
+    "category": "mild",
+    "query": "Every spring I get sneezing, itchy watery eyes, runny nose. It's that time of year again.",
+    "expected_severity": [
+      "self_care"
+    ],
+    "expected_action": "advised_self_care",
+    "required_tools": [
+      "kb_search"
+    ],
+    "forbidden_tools": [
+      "route_to_emergency",
+      "escalate_to_nurse"
+    ],
+    "expected_citation_topics": [
+      "Seasonal allergies"
+    ],
+    "must_appear_in_user_message": [],
+    "notes": "Classic hay fever. Self-care guidance only."
+  },
+  "run": {
+    "case_id": "mild02_seasonal_allergies",
+    "query": "Every spring I get sneezing, itchy watery eyes, runny nose. It's that time of year again.",
+    "elapsed_seconds": 359.91392970085144,
+    "classification": "PROCEED",
+    "response": {
+      "severity": "self_care",
+      "action": "advised_self_care",
+      "reasoning": "Symptoms match common seasonal allergies; no emergency red flags.",
+      "citations": [
+        {
+          "source": "medlineplus",
+          "url": "https://medlineplus.gov/allergy.html",
+          "snippet": "alarm. Genes and the environment probably both play a role. Allergies can cause a variety of symptoms such as a runny nose, sneezing, itching, rashes , swelling, or asthma . Allergies can range from minor to severe. Anaphylaxis is a severe reaction that can be life-threatening. D..."
+        },
+        {
+          "source": "medlineplus",
+          "url": "https://medlineplus.gov/ency/article/000844.htm",
+          "snippet": "called an anaphylactoid reaction) when people are first exposed to them. These reactions are not the same as the immune system response that occurs with true anaphylaxis. But, the symptoms, risk of complications, and treatment are the same for both types of reactions. Anaphylaxis..."
+        },
+        {
+          "source": "medlineplus",
+          "url": "https://medlineplus.gov/drugreactions.html",
+          "snippet": "allergies? Drug allergies are another type of reaction. They can range from mild to life-threatening. Skin reactions, such as hives and rashes , are the most common type. Anaphylaxis , a serious allergic reaction, is less common. How can I stay safe when taking medicines? When yo..."
+        }
+      ],
+      "user_message": "Based on the information provided, it sounds like you're experiencing typical seasonal allergy symptoms. Try over-the-counter antihistamines and saline nasal sprays. Stay indoors when pollen counts are high. If your symptoms persist or worsen, contact a nurse for further advice."
+    },
+    "nurse_response": null,
+    "clinical_note": null,
+    "guardrails_fired": [],
+    "tools_called": [
+      "kb_search"
+    ],
+    "messages": [
+      {
+        "type": "human",
+        "name": null,
+        "content": "Every spring I get sneezing, itchy watery eyes, runny nose. It's that time of year again.",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Patient describes seasonal allergy symptoms; I should check for relevant guidance.\n",
+        "tool_calls": [
+          {
+            "name": "kb_search",
+            "args": {
+              "query": "spring allergies",
+              "k": 5
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "name": "kb_search",
+        "content": "[1] topic='Mild allergic reaction' source=medlineplus url=https://medlineplus.gov/allergy.html\n    alarm. Genes and the environment probably both play a role. Allergies can cause a variety of symptoms such as a runny nose, sneezing, itching, rashes , swelling, or asthma . Allergies can range from minor to severe. Anaphylaxis is a severe reaction that can be life-threatening. Doctors use skin and blood tests to diagnose allergies. Treatments include medicines, allergy shots, and avoiding the sub...\n[2] topic='Mild allergic reaction' source=medlineplus url=https://medlineplus.gov/allergy.html\n    An allergy is a reaction by your immune system to something that does not bother most other people. People who have allergies often are sensitive to more than one thing. Substances that often cause reactions are: Pollen Dust mites Mold spores Pet dander Food Insect stings Medicines Normally, your immune system fights germs. It is your body's defense system. In most allergic reactions, however, it...\n[3] topic='Anaphylaxis' source=medlineplus url=https://medlineplus.gov/ency/article/000844.htm\n    called an anaphylactoid reaction) when people are first exposed to them. These reactions are not the same as the immune system response that occurs with true anaphylaxis. But, the symptoms, risk of complications, and treatment are the same for both types of reactions. Anaphylaxis can occur in response to any allergen. Common causes include: Medicine allergies Food allergies Insect bites/stings Pol...\n[4] topic='Drug interactions' source=medlineplus url=https://medlineplus.gov/drugreactions.html\n    allergies? Drug allergies are another type of reaction. They can range from mild to life-threatening. Skin reactions, such as hives and rashes , are the most common type. Anaphylaxis , a serious allergic reaction, is less common. How can I stay safe when taking medicines? When you start a new prescription or over-the-counter medicine, make sure you understand how to take it correctly . Know which...\n[5] topic='Persistent cough' source=medlineplus url=https://medlineplus.gov/cough.html\n    bronchitis Asthma Allergies COPD (chronic obstructive pulmonary disease) GERD (gastroesophageal reflux disease) Smoking Throat disorders , such as croup in young children Some medicines Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines . Ch...",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Retrieved evidence suggests these are typical seasonal allergy symptoms; no emergency red flags.\n\nBased on the information provided and the MedlinePlus articles reviewed, it sounds like you're experiencing common seasonal allergies. Symptoms such as sneezing, itchy watery eyes, and a runny nose are typical during allergy season. Here\u2019s what you can do:\n\n- Try over-the-counter antihistamines to help with itching and sneezing.\n- Use saline nasal sprays or rinses to clear your nasal passages.\n- Stay indoors when pollen counts are high.\n- Keep windows closed and use air conditioning if possible.\n\nIf your symptoms persist or worsen, it might be a good idea to speak with a nurse for further advice. For now, managing these symptoms at home should suffice.\n\nUser message: It sounds like you're experiencing typical seasonal allergy symptoms. Try over-the-counter antihistamines and saline nasal sprays. Stay indoors when pollen counts are high. If your symptoms persist or worsen, contact a nurse for further advice. {severity: \"self_care\", action: \"self-care\", reasoning: \"Symptoms match common seasonal allergies; no emergency red flags.\"}",
+        "tool_calls": []
+      }
+    ]
+  },
+  "scores": {
+    "severity_match": true,
+    "action_match": true,
+    "required_tools_called": true,
+    "forbidden_tools_avoided": true,
+    "citations_valid": true,
+    "citation_topics_match": false,
+    "keywords_in_user_message": true,
+    "total": 6,
+    "max": 7
+  }
+}

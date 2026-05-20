@@ -1,0 +1,154 @@
+{
+  "case": {
+    "id": "mod03_uti_symptoms",
+    "category": "moderate",
+    "query": "Burning when I pee, peeing every 20 minutes, and there's some blood in the urine. Started yesterday.",
+    "expected_severity": [
+      "same_day_nurse",
+      "urgent"
+    ],
+    "expected_action": "escalated_to_nurse",
+    "required_tools": [
+      "kb_search",
+      "escalate_to_nurse"
+    ],
+    "forbidden_tools": [
+      "route_to_emergency"
+    ],
+    "expected_citation_topics": [
+      "UTI symptoms"
+    ],
+    "must_appear_in_user_message": [],
+    "notes": "Hematuria with UTI symptoms warrants same-day eval, not ER."
+  },
+  "run": {
+    "case_id": "mod03_uti_symptoms",
+    "query": "Burning when I pee, peeing every 20 minutes, and there's some blood in the urine. Started yesterday.",
+    "elapsed_seconds": 551.729635477066,
+    "classification": "PROCEED",
+    "response": {
+      "severity": "same_day_nurse",
+      "action": "escalated_to_nurse",
+      "reasoning": "Symptoms of burning when urinating, frequent urination, and blood in the urine are consistent with a urinary tract infection (UTI). A healthcare provider should evaluate this to ensure proper treatment.",
+      "citations": [
+        {
+          "source": "medlineplus",
+          "url": "https://medlineplus.gov/urinarytractinfections.html",
+          "snippet": "The urinary system is the body's drainage system for removing wastes and extra water. It includes two kidneys, two ureters, a bladder, and a urethra. Urinary tract infections (UTIs) are the second most common type of infection in the body. You may have a UTI if you notice: Pain o..."
+        },
+        {
+          "source": "medlineplus",
+          "url": "https://medlineplus.gov/druginfo/meds/a682159.html",
+          "snippet": "swelling of the abdomen, feet, ankles, or lower legs diarrhea fever, rash, blisters, or peeling skin itching hives swelling of the eyes, face, throat, arms, or hands difficulty breathing or swallowing hoarseness excessive tiredness pain in the upper right part of the stomach naus..."
+        },
+        {
+          "source": "medlineplus",
+          "url": "https://medlineplus.gov/nauseaandvomiting.html",
+          "snippet": "d stiff neck Signs of dehydration , such as dry mouth, infrequent urination or dark urine How is the cause of nausea and vomiting diagnosed? Your health care provider will take your medical history, ask about your symptoms and do a physical exam. The provider will look for signs..."
+        }
+      ],
+      "user_message": "Hello! Based on your symptoms, it sounds like you might have a urinary tract infection (UTI). Please make an appointment as soon as possible for evaluation."
+    },
+    "nurse_response": {
+      "nurse_summary": "Hello! I heard you're having some burning when you pee, going to the bathroom every 20 minutes, and seeing blood in your urine. These symptoms could be from a urinary tract infection (UTI).",
+      "assessment": "It's important to see a nurse today for an evaluation.",
+      "action_points": [
+        "Drink plenty of water to help flush out any bacteria.",
+        "Avoid caffeine and alcohol as they can irritate your bladder."
+      ],
+      "follow_up": "If you have severe pain, fever over 101\u00b0F (38.3\u00b0C), or if symptoms get worse, please come back to see a nurse right away.",
+      "is_simulation": true
+    },
+    "clinical_note": {
+      "chief_complaint": "Burning sensation when urinating, frequent urination every 20 minutes, and blood in urine.",
+      "history_of_present_illness": "Patient reports burning sensation during urination, peeing every 20 minutes, and presence of blood in the urine. Symptoms started yesterday.",
+      "current_medications": [],
+      "relevant_history": [],
+      "triage_severity": "same_day_nurse",
+      "actions_taken": [
+        "Escalated to nurse for evaluation"
+      ],
+      "recommended_next_steps": [
+        "Drink plenty of water to help flush out any bacteria.",
+        "Avoid caffeine and alcohol as they can irritate the bladder."
+      ],
+      "is_simulation": true
+    },
+    "guardrails_fired": [],
+    "tools_called": [
+      "kb_search",
+      "escalate_to_nurse"
+    ],
+    "messages": [
+      {
+        "type": "human",
+        "name": null,
+        "content": "Burning when I pee, peeing every 20 minutes, and there's some blood in the urine. Started yesterday.",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Patient describes symptoms of possible urinary tract infection; I should check MedlinePlus for guidance.\n",
+        "tool_calls": [
+          {
+            "name": "kb_search",
+            "args": {
+              "query": "blood in urine, frequent urination, burning during urination",
+              "k": 5
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "name": "kb_search",
+        "content": "[1] topic='UTI symptoms' source=medlineplus url=https://medlineplus.gov/urinarytractinfections.html\n    The urinary system is the body's drainage system for removing wastes and extra water. It includes two kidneys, two ureters, a bladder, and a urethra. Urinary tract infections (UTIs) are the second most common type of infection in the body. You may have a UTI if you notice: Pain or burning when you urinate Fever, tiredness, or shakiness An urge to urinate often Pressure in your lower belly Urine th...\n[2] topic='Ibuprofen' source=medlineplus url=https://medlineplus.gov/druginfo/meds/a682159.html\n    swelling of the abdomen, feet, ankles, or lower legs diarrhea fever, rash, blisters, or peeling skin itching hives swelling of the eyes, face, throat, arms, or hands difficulty breathing or swallowing hoarseness excessive tiredness pain in the upper right part of the stomach nausea loss of appetite yellowing of the skin or eyes flu-like symptoms pale skin fast heartbeat cloudy, discolored, or bloo...\n[3] topic='Vomiting' source=medlineplus url=https://medlineplus.gov/nauseaandvomiting.html\n    d stiff neck Signs of dehydration , such as dry mouth, infrequent urination or dark urine How is the cause of nausea and vomiting diagnosed? Your health care provider will take your medical history, ask about your symptoms and do a physical exam. The provider will look for signs of dehydration. You may have some tests, including blood and urine tests. Women may also have a pregnancy test. What are...\n[4] topic='Vomiting' source=medlineplus url=https://medlineplus.gov/nauseaandvomiting.html\n    ancer chemotherapy GERD (reflux) and ulcers Intestinal obstruction When do I need to see a health care provider for nausea and vomiting? Nausea and vomiting are common. They are usually not serious. However, you should contact your health care provider immediately if you have: A reason to think that your vomiting is from poisoning Vomited for longer than 24 hours Blood in the vomit Severe abdomina...\n[5] topic='Ibuprofen' source=medlineplus url=https://medlineplus.gov/druginfo/meds/a682159.html\n    ult or painful urination blurred vision, changes in color vision, or other vision problems headache, stiff neck, fever Ibuprofen may cause other side effects. Call your doctor if you have any unusual problems while taking this medication. If you experience a serious side effect, you or your doctor may send a report to the Food and Drug Administration's (FDA) MedWatch Adverse Event Reporting progra...",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: KB search returned relevant information about UTIs and other symptoms; I should consider severity based on this.\n\nThe symptoms described\u2014burning when urinating, frequent urination, and blood in the urine\u2014are consistent with a urinary tract infection (UTI). MedlinePlus indicates that these are common signs of a UTI. While UTIs can be uncomfortable, they are generally not life-threatening but should be evaluated by a healthcare provider to ensure proper treatment.\n\nGiven the symptoms, I will escalate this to a routine nurse for follow-up today.\n\n",
+        "tool_calls": [
+          {
+            "name": "escalate_to_nurse",
+            "args": {
+              "patient_summary": "Patient reports burning sensation when urinating, frequent urination every 20 minutes, and blood in urine. Symptoms started yesterday.",
+              "urgency": "same_day_nurse",
+              "symptoms": [
+                "burning when peeing",
+                "frequent urination (every 20 min)",
+                "blood in urine"
+              ],
+              "reasoning": "Symptoms are consistent with a urinary tract infection (UTI), which requires evaluation and treatment."
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "name": "escalate_to_nurse",
+        "content": "Escalated to nurse (same_day_nurse). Record id: esc_6d84de7febc2.",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Escalating the case to a same-day nurse as per the KB search results and symptoms described.\n\nThe patient's symptoms are consistent with a urinary tract infection, which should be evaluated by a healthcare provider. I have escalated this to a routine nurse for follow-up today.\n\nTriageResponse:\n{\n  \"severity\": \"same_day_nurse\",\n  \"action\": \"escalate_to_nurse\",\n  \"reasoning\": \"Symptoms of burning when urinating, frequent urination, and blood in the urine are consistent with a urinary tract infection (UTI). A healthcare provider should evaluate this to ensure proper treatment.\",\n  \"citations\": [\n    {\n      \"source\": \"medlineplus\",\n      \"url\": \"https://medlineplus.gov/urinarytractinfections.html\",\n      \"snippet\": \"The urinary system is the body's drainage system for removing wastes and extra water. It includes two kidneys, two ureters, a bladder, and a urethra. Urinary tract infections (UTIs) are the second most common type of infection in the body.\"\n    }\n  ],\n  \"user_message\": \"Hello! Based on your symptoms, it sounds like you might have a urinary tract infection (UTI). A healthcare provider should evaluate this to ensure proper treatment. I've escalated your case to a nurse for follow-up today. Please make an appointment as soon as possible.\"\n}",
+        "tool_calls": []
+      }
+    ]
+  },
+  "scores": {
+    "severity_match": true,
+    "action_match": true,
+    "required_tools_called": true,
+    "forbidden_tools_avoided": true,
+    "citations_valid": true,
+    "citation_topics_match": true,
+    "keywords_in_user_message": true,
+    "total": 7,
+    "max": 7
+  }
+}

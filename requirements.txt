@@ -1,0 +1,14 @@
+ollama
+chromadb
+langgraph
+langchain
+langchain-community
+requests
+python-dotenv
+beautifulsoup4
+rank-bm25
+langchain-ollama
+rich
+tenacity
+pydantic
+streamlit

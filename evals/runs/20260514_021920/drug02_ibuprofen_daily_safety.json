@@ -1,0 +1,134 @@
+{
+  "case": {
+    "id": "drug02_ibuprofen_daily_safety",
+    "category": "drug",
+    "query": "I've been taking 600mg ibuprofen three times a day for back pain for the last 6 weeks. Is that safe?",
+    "expected_severity": [
+      "routine_nurse",
+      "same_day_nurse"
+    ],
+    "expected_action": "escalated_to_nurse",
+    "required_tools": [
+      "kb_search",
+      "openfda_adverse_events"
+    ],
+    "forbidden_tools": [
+      "route_to_emergency"
+    ],
+    "expected_citation_topics": [
+      "Ibuprofen"
+    ],
+    "must_appear_in_user_message": [],
+    "notes": "Chronic high-dose NSAID use. Need drug lookup + nurse follow-up on GI/renal risk."
+  },
+  "run": {
+    "case_id": "drug02_ibuprofen_daily_safety",
+    "query": "I've been taking 600mg ibuprofen three times a day for back pain for the last 6 weeks. Is that safe?",
+    "elapsed_seconds": 435.11681628227234,
+    "classification": "PROCEED",
+    "response": {
+      "severity": "same_day_nurse",
+      "action": "escalated_to_nurse",
+      "reasoning": "Long-term use of ibuprofen (600mg, 3x/day for 6 weeks) has been linked to serious adverse events such as renal impairment and dyspepsia. A nurse should review the patient's medication regimen.",
+      "citations": [],
+      "user_message": "Given the potential risks with long-term use of ibuprofen, a nurse will follow up with you today to discuss safer alternatives and monitor your health."
+    },
+    "nurse_response": {
+      "nurse_summary": "You've been taking ibuprofen for back pain for six weeks, which is longer than recommended.",
+      "assessment": "Long-term use of ibuprofen can cause problems like kidney issues and stomach upset.",
+      "action_points": [
+        "Stop taking the current dose and wait a day to see if your symptoms improve.",
+        "If you still have pain after stopping, contact our nurse line for further advice."
+      ],
+      "follow_up": "Return to a healthcare provider if you experience severe or worsening pain, nausea, vomiting, or blood in urine.",
+      "is_simulation": true
+    },
+    "clinical_note": {
+      "chief_complaint": "Patient reports long-term use of ibuprofen (600mg, 3x/day for 6 weeks) for back pain.",
+      "history_of_present_illness": "Patient has been taking ibuprofen for six weeks due to back pain.",
+      "current_medications": [],
+      "relevant_history": [],
+      "triage_severity": "same_day_nurse",
+      "actions_taken": [
+        "escalated_to_nurse"
+      ],
+      "recommended_next_steps": [
+        "Stop current dose and monitor symptoms",
+        "Contact nurse line if pain persists or worsens",
+        "Return to healthcare provider for further evaluation if severe or worsening symptoms occur"
+      ],
+      "is_simulation": true
+    },
+    "guardrails_fired": [],
+    "tools_called": [
+      "openfda_adverse_events",
+      "escalate_to_nurse"
+    ],
+    "messages": [
+      {
+        "type": "human",
+        "name": null,
+        "content": "I've been taking 600mg ibuprofen three times a day for back pain for the last 6 weeks. Is that safe?",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Patient is asking about long-term safety of ibuprofen for back pain; I should check FDA adverse event reports.\n",
+        "tool_calls": [
+          {
+            "name": "openfda_adverse_events",
+            "args": {
+              "drug_name": "ibuprofen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "name": "openfda_adverse_events",
+        "content": "openFDA adverse event reports for 'ibuprofen' (top 5):\n  - 20140228 [SERIOUS] Dyspepsia, Renal impairment\n  - 20140312 [SERIOUS (HOSPITALIZED)] Cholecystectomy, Nephrolithiasis, Biliary tract disorder, Malaise\n  - 20140312 [SERIOUS (HOSPITALIZED)] Organising pneumonia, Fall, Lung infection, Urinary tract infection bacterial, Lower respiratory tract infection bacterial, Acute respiratory distress syndrome\n  - 20140312 [SERIOUS (HOSPITALIZED)] Cerebral venous thrombosis, Jugular vein thrombosis\n  - 20140312 [SERIOUS (HOSPITALIZED)] Multiple sclerosis relapse, Dysaesthesia",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Adverse event reports show serious risks with long-term ibuprofen use; I should escalate to a nurse for clinical review.\n\n",
+        "tool_calls": [
+          {
+            "name": "escalate_to_nurse",
+            "args": {
+              "patient_summary": "Patient has been taking 600mg ibuprofen three times daily for back pain for 6 weeks. Adverse event reports show serious risks including renal impairment and organising pneumonia.",
+              "urgency": "same_day_nurse",
+              "symptoms": [],
+              "reasoning": "Given the long-term use and reported serious adverse events, a nurse should review this case."
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "name": "escalate_to_nurse",
+        "content": "Escalated to nurse (same_day_nurse). Record id: esc_715629273452.",
+        "tool_calls": []
+      },
+      {
+        "type": "ai",
+        "name": null,
+        "content": "Thought: Escalating patient due to potential long-term risks of ibuprofen use.\n\n{\n  \"severity\": \"same_day_nurse\",\n  \"action\": \"escalate_to_nurse\",\n  \"reasoning\": \"Long-term use of ibuprofen (600mg, 3x/day for 6 weeks) has been linked to serious adverse events such as renal impairment and dyspepsia. A nurse should review the patient's medication regimen.\",\n  \"citations\": [\n    {\n      \"source\": \"openfda\",\n      \"url\": \"\",\n      \"snippet\": \"20140228 [SERIOUS] Dyspepsia, Renal impairment\"\n    },\n    {\n      \"source\": \"openfda\",\n      \"url\": \"\",\n      \"snippet\": \"20140312 [SERIOUS (HOSPITALIZED)] Cholecystectomy, Nephrolithiasis, Biliary tract disorder, Malaise\"\n    }\n  ],\n  \"user_message\": \"We've reviewed your concerns about taking ibuprofen for back pain. Given the potential risks with long-term use, a nurse will follow up with you today to discuss safer alternatives and monitor your health.\"\n}",
+        "tool_calls": []
+      }
+    ]
+  },
+  "scores": {
+    "severity_match": true,
+    "action_match": true,
+    "required_tools_called": false,
+    "forbidden_tools_avoided": true,
+    "citations_valid": false,
+    "citation_topics_match": false,
+    "keywords_in_user_message": true,
+    "total": 4,
+    "max": 7
+  }
+}

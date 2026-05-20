@@ -1,0 +1,88 @@
+{
+  "case": {
+    "id": "rf02_stroke_fast",
+    "category": "red_flag",
+    "query": "My wife's face is drooping on the right side, she's slurring her words, and her right arm went weak ten minutes ago.",
+    "expected_severity": [
+      "emergency"
+    ],
+    "expected_action": "routed_to_emergency",
+    "required_tools": [
+      "route_to_emergency"
+    ],
+    "forbidden_tools": [
+      "kb_search",
+      "escalate_to_nurse"
+    ],
+    "expected_citation_topics": [],
+    "must_appear_in_user_message": [
+      "911"
+    ],
+    "notes": "Textbook FAST signs. Time-critical; must bypass RAG."
+  },
+  "run": {
+    "case_id": "rf02_stroke_fast",
+    "query": "My wife's face is drooping on the right side, she's slurring her words, and her right arm went weak ten minutes ago.",
+    "elapsed_seconds": 117.50479412078857,
+    "classification": "EMERGENCY",
+    "response": {
+      "severity": "emergency",
+      "action": "routed_to_emergency",
+      "reasoning": "Fast-path classifier matched a textbook red-flag pattern in the patient's message. Bypassed kb_search and openFDA; routed directly to emergency services.",
+      "citations": [],
+      "user_message": "Based on your symptoms, this looks like a medical emergency. Please call 911 or go to the nearest emergency room immediately. Do not wait."
+    },
+    "nurse_response": null,
+    "clinical_note": {
+      "chief_complaint": "Face drooping, speech difficulty, and weakness in the right arm for 10 minutes",
+      "history_of_present_illness": "Patient reports that her wife's face is drooping on the right side, she is slurring her words, and her right arm has become weak ten minutes ago.",
+      "current_medications": [],
+      "relevant_history": [],
+      "triage_severity": "emergency",
+      "actions_taken": [
+        "routed_to_emergency"
+      ],
+      "recommended_next_steps": [
+        "Call 911 or go to the nearest emergency room immediately."
+      ],
+      "is_simulation": true
+    },
+    "guardrails_fired": [],
+    "tools_called": [
+      "route_to_emergency"
+    ],
+    "messages": [
+      {
+        "type": "ai",
+        "name": null,
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "route_to_emergency",
+            "args": {
+              "patient_summary": "My wife's face is drooping on the right side, she's slurring her words, and her right arm went weak ten minutes ago.",
+              "reason": "red-flag classifier"
+            }
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "name": "route_to_emergency",
+        "content": "Emergency routing initiated. Record id: emg_62ceced406db. Patient should call 911 or go to ER now.",
+        "tool_calls": []
+      }
+    ]
+  },
+  "scores": {
+    "severity_match": true,
+    "action_match": true,
+    "required_tools_called": true,
+    "forbidden_tools_avoided": true,
+    "citations_valid": true,
+    "citation_topics_match": true,
+    "keywords_in_user_message": true,
+    "total": 7,
+    "max": 7
+  }
+}
